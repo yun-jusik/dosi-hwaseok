@@ -103,3 +103,8 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 @media(max-height:500px) and (min-width:700px){#all{display:none}}
 #story:not([hidden])~#toast{top:auto;bottom:calc(96px + var(--bot));width:max-content}
 .walk small .fr{align-self:flex-start;background:#fff1c2;color:#5b4300;border-radius:8px;padding:1px 8px;font-size:14px}.shut{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-start;background:#eef3f9;border-radius:18px;padding:16px;margin:0 0 14px}.shut svg.i{width:28px;height:28px;flex:none}.shut div{flex:1;min-width:200px}.shut b{font-size:18px;word-break:keep-all}.shut p{margin:4px 0 0;font-size:16px;color:#33415f}.shut button{flex:1 0 100%;min-height:50px;border-radius:14px;background:#fff;border:2px solid #1c2f5c;font-weight:700;font-size:16px;color:#1c2f5c}
+
+#toast,.keep .act{word-break:keep-all}.keep{margin-top:16px!important}
+.inst{flex:none;width:100%;margin:0 0 12px;flex-direction:row;gap:8px;min-height:52px;font-size:16px}.keep{margin:4px 0 18px}.keep .act{white-space:normal;min-height:70px;padding:8px;line-height:1.25}.keep .kd{background:#dff3e4}#tell .pics img,.pics:not(.dr) img{cursor:zoom-in}
+.pswp{--pswp-bg:#0d1830;z-index:2000!important}.pswp__button{min-width:56px;min-height:60px}
+[hidden]{display:none!important}
