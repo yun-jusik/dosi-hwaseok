@@ -59,3 +59,6 @@ body.ct-walking #locate::before,html[data-layout=phone] body.ct-homing #locate::
 @media(max-width:380px),(max-height:780px){.ct-card{min-height:92px;padding:6px 12px 6px 8px;gap:8px}.ct-card img{width:78px;height:78px}.ct-card strong{font-size:18px}.ct-card p{-webkit-line-clamp:1}.ct-wh{padding-bottom:4px}.ct-acts{padding-top:8px}}
 @media(min-width:760px){#ctHome{left:58px}#ctWalk{left:50%;right:auto;width:min(560px,calc(100% - 140px));transform:translateX(-50%);bottom:26px;border-radius:22px}.ct-course{flex-basis:168px}}
 @media(prefers-reduced-motion:reduce){.ct-pin img,.ct-bar i{transition:none}}
+
+/* 코스 카드 옆으로 넘기기 단추 */
+.ct-arr{position:absolute;bottom:84px;width:56px;height:56px;border-radius:50%;border:0;background:#d6431d;color:#fff;font-size:30px;line-height:1;font-weight:700;box-shadow:0 3px 10px #0004;pointer-events:auto;z-index:2}.ct-arr.l{left:6px}.ct-arr.r{right:6px}.ct-arr:disabled,.ct-shut .ct-arr{display:none}
