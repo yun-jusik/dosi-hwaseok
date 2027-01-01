@@ -1,0 +1,52 @@
+/* Clear first actions, generous targets; responsive map geometry stays in responsive.css. */
+html[data-layout] #courseDrawer .journey-main button{background:#126f62;color:#fff;border-color:#126f62;font-weight:750;font-size:17px;min-height:50px}
+html[data-layout] #courseDrawer .journey-main a{order:1;background:#fff;color:#175a4d;border:1px solid #b5cbc2;font-size:14px;font-weight:600}
+html[data-layout] #courseDrawer .journey-secondary{display:grid;grid-template-columns:1fr 1fr}
+html[data-layout] #courseDrawer .course-choose{display:block;width:calc(100% - 32px);margin:10px 16px 16px;padding:12px;min-height:48px;border:1px solid #aac5ba;border-radius:10px;background:#eef6f2;color:#175a4d;font:650 15px/1.5 system-ui;cursor:pointer}
+.course-plan-note{font-size:13px;line-height:1.7;color:#475f56;margin:10px 0}
+#courseDrawer .course-stop-count{font-size:14px;color:#475f56}
+#courseDrawer .original-route-metrics{margin-bottom:12px}
+html[data-layout] .reader-toolbar #readerClose{position:static;float:none;margin:0;order:10;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;font-size:27px;background:#edf4f1;color:#17342f;border-radius:10px}
+html[data-layout] #readerHelp{display:none}
+html[data-layout] .reader-toolbar #readerExpand{margin-left:auto}
+.grouped-places .group-place{display:flex;gap:10px;align-items:center;background:white;padding:12px;text-align:left;min-height:76px}
+.grouped-places .group-place img,.group-photo-empty{width:58px;height:58px;min-width:58px;object-fit:cover;border-radius:9px;background:#edf4f1;display:grid;place-items:center;font-size:25px}
+.grouped-places .group-place>span:has(b){flex:1;min-width:0}
+.grouped-places .group-place b{display:block;font-size:16px;line-height:1.5}
+.grouped-places .group-place small{display:block;color:#52675d;font-size:12px;line-height:1.5;margin-top:4px}
+.group-number{display:grid;place-items:center;flex:none;min-width:30px;height:30px;border-radius:50%;background:#174ea6;color:white;font-weight:750}
+.compact-pin.pin-group.course-pin{min-width:60px;width:auto;padding:0 9px;min-height:44px;height:44px;white-space:nowrap}
+.compact-pin,.course-pin,.video-mini{min-height:44px;min-width:44px}
+.journey-editor .journey-stop-check{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;line-height:1.5}
+.journey-editor .journey-stop-check input{width:22px;height:22px;flex:none;accent-color:#126f62}
+.journey-editor .journey-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.journey-editor button,.journey-walk-controls button{min-height:44px;padding:10px 12px;font:inherit;line-height:1.4;border-radius:9px;border:1px solid #b0c6bc;background:white;color:#175a4d;cursor:pointer}
+.journey-editor li{padding:12px 0;border-bottom:1px solid #d7e3dc}
+.journey-editor li>div{display:flex;flex-wrap:wrap;gap:6px}
+.journey-editor input:focus-visible+span{outline:3px solid #174ea6;outline-offset:3px}
+.journey-walk-controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#f1f6f3}
+.journey-walk-controls button[data-j-next],.journey-walk-controls button[data-j-continue]{background:#126f62;border-color:#126f62;color:white;font-weight:700}
+#detailBody button:disabled{cursor:not-allowed}
+@container(max-width:300px){.grouped-places .group-place{flex-wrap:wrap}.grouped-places .group-place img{width:44px;height:44px;min-width:44px}.grouped-places .group-place b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.journey-walk-controls{scroll-behavior:auto}}
+.journey-start-picker{display:block;margin:16px 0;font-size:15px;font-weight:650}
+.journey-start-picker select{display:block;width:100%;max-width:100%;min-height:48px;margin-top:8px;padding:10px 12px;border:1px solid #aac2b6;border-radius:9px;background:white;color:#173f34;font:inherit}
+.journey-stop-check small{display:block;font-weight:400;color:#536e61;font-size:12px}
+.journey-plan-notice{margin:12px 16px;padding:12px;border-left:3px solid #a45a13;background:#fff4e3;color:#704419;line-height:1.6;font-size:14px}
+/* On short screens, the first action must be reachable before long course facts. */
+@media(max-height:620px){
+ html[data-layout] #courseDrawer #courseSummary{display:flex;flex-direction:column}
+ html[data-layout] #courseDrawer #courseSummary>h3{order:0}
+ html[data-layout] #courseDrawer #courseSummary>.trail-theme{order:4}
+ html[data-layout] #courseDrawer #courseSummary>.journey-main{order:1;display:grid;grid-template-columns:1fr 1fr}
+ html[data-layout] #courseDrawer #courseSummary>.journey-main button,html[data-layout] #courseDrawer #courseSummary>.journey-main a{font-size:14px;padding:10px 6px;min-width:0}
+ html[data-layout] #courseDrawer #courseSummary>.journey-secondary{order:2}
+ html[data-layout] #courseDrawer #courseSummary>.course-choose{order:3}
+ html[data-layout] #courseDrawer #courseSummary>.trail-info{order:5}
+ html[data-layout] #courseDrawer #courseSummary>.course-section{order:6}
+}
+
+#courseDrawer .course-progress-state{margin:10px 16px;color:#175a4d;font-size:14px;line-height:1.6;font-weight:650}
+
+#detailBody .walk-next.is-preview>button{background:#fff;color:#175a4d;border:1px solid #8aaea0}
+.journey-paused-note{margin:10px 16px;padding:10px 12px;border-radius:8px;background:#fff3dd;color:#754217;font-size:14px;line-height:1.6}

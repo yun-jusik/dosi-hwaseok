@@ -1,0 +1,32 @@
+/* v69 shared role tokens, loaded after existing responsive declarations. */
+:root{--ui-radius:10px;--ui-ink:#17212B;--ui-muted:#52606d;--ui-gap:8px}
+html body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ui-ink);font-size:16px;line-height:1.7}
+html body :is(button,input,select,textarea,summary){font-family:inherit}
+html[data-layout] #appShell header .brand-title strong,html[data-layout] #detailBody h2,html[data-layout] #detailBody .city-guide h2,html[data-layout] #detailBody .city-guide .city-guide-intro h2,html[data-layout] #detailBody .detail-heading h2{font-size:18px;font-weight:700;line-height:1.4}
+html[data-layout] #detailBody h3,html[data-layout] #detailBody .city-guide h3,html[data-layout] #detailBody .city-guide .city-guide-intro h3{font-size:16px;font-weight:700;line-height:1.7}
+html[data-layout] #detailBody p,html[data-layout] #detailBody .city-guide p,html[data-layout] #detailBody .city-guide .city-guide-intro p,html[data-layout] #detailBody .source-description{font-size:16px;font-weight:400;line-height:1.7;color:var(--ui-ink)}
+html[data-layout] #appShell nav.toolbar-direct :is(button,summary),html[data-layout] #appShell header .header-actions>a,html[data-layout] #detailBody :is(button,summary),html[data-layout] #appShell .row b{font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;border-radius:10px;min-height:44px}
+html[data-layout] #appShell nav.toolbar-direct :is(button,summary){background:#fff;color:#17212B;border-color:#cbd5d1;text-align:center}
+html[data-layout] #appShell nav.toolbar-direct button[aria-pressed=true]{background:#0F766E;color:#fff;border-color:#0F766E}
+html[data-layout] #appShell nav.toolbar-direct #categoryPicker[open]>summary,html[data-layout] #appShell nav.toolbar-direct #compareCourses[aria-expanded=true]{background:#fff;color:#17212B;border:2px solid #0F766E}
+html[data-layout] #appShell header .header-actions>a.newsletter-button{background:#1BA896;color:#062E2B;border-color:#1BA896}
+html[data-layout] #appShell header .header-actions>a.header-walk-button{background:#17212B;color:#fff;border-color:#17212B}
+html[data-layout] #appShell header .header-actions>a small{color:inherit;font-size:12px;line-height:1.4;font-weight:400}
+html[data-layout] #appShell header .header-actions{gap:8px}
+html[data-layout] #detailBody :is(.content-note,figcaption,.eyebrow),html[data-layout] #appShell .row small{font-size:12px;font-weight:400;line-height:1.7;color:#52606d}
+#toolbarCategories:popover-open{display:block;inset:auto;margin:0;max-height:55dvh;overflow:auto;background:#fff;color:#17212B;border:1px solid #cbd5d1;border-radius:10px;padding:8px}
+#toolbarCategories label{font-family:inherit;font-size:14px;font-weight:400;line-height:1.4;min-height:44px}
+.course-dropdown:popover-open{display:block}.course-dropdown{position:fixed;inset:auto;margin:0;box-sizing:border-box;max-width:calc(100vw - 20px);max-height:55dvh;overflow:auto;border:1px solid #cbd5d1;border-radius:10px;padding:0;background:#fff;color:#17212B;box-shadow:0 6px 24px #17212b26}
+.course-dropdown button{display:grid;grid-template-columns:minmax(0,1fr) 60px 48px;align-items:center;gap:8px;width:100%;height:44px;min-height:44px;padding:0 8px;border:0;border-bottom:1px solid #e3e9e7;border-radius:0;background:#fff;color:#17212B;font:600 14px/1.4 system-ui;text-align:left;cursor:pointer}
+.course-dropdown button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.course-dropdown button span:not(:first-child){text-align:right;white-space:nowrap}.course-dropdown button[aria-pressed=true]{background:#0F766E;color:white}
+html[data-layout] #appShell nav.toolbar-direct #compareCourses{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+html[data-layout] body #detailBody:has(*) p,html[data-layout] body #detailBody:has(*) .source-description{font-size:16px;line-height:1.7;font-weight:400}
+html[data-layout] body #detailBody:has(*) h3{font-size:16px;font-weight:700}
+html[data-layout] body #detailBody:has(*) :is(.content-note,figcaption,.eyebrow){font-size:12px}
+html[data-layout] #appShell nav.toolbar-direct{gap:8px!important}
+
+html[data-layout] #appShell header .header-actions #about{font-weight:600}
+
+.header-actions .cta-helper-short{display:none}
+@media(max-width:380px){.header-actions .cta-helper-full{display:none}.header-actions .cta-helper-short{display:inline}}

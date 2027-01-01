@@ -1,0 +1,130 @@
+/* Layout follows the visible viewport, including magnified tablet browsers. */
+html[data-layout]{--list-width:300px;--panel-width:390px;--sheet-height:calc((var(--visible-height,100dvh) - var(--top-height,160px)) * .60)}
+html[data-layout=tablet]{--list-width:320px;--panel-width:clamp(320px,calc(var(--visible-width,100vw) * .38),380px)}
+html[data-layout] #appShell{left:var(--visible-left,0px);top:var(--visible-top,0px);width:var(--visible-width,100%);height:var(--visible-height,100dvh)}
+html[data-layout] #appShell main{display:flex;height:calc(100% - var(--top-height,160px));min-height:0;overflow:hidden}
+html[data-layout] #appShell .mapwrap{flex:1;min-width:0;min-height:0;height:100%;overflow:hidden}
+html[data-layout] #appShell #mobileList{display:none!important}
+html[data-layout] #appShell aside{display:none;position:relative;inset:auto;width:var(--list-width);min-width:0;max-width:100%;height:100%;flex:none;border-radius:0;overflow:auto;overscroll-behavior:contain;padding-bottom:16px;z-index:25}
+html[data-layout] body.list-visible #appShell aside{display:block}
+html[data-layout] #appShell aside .list-close{display:block;position:sticky;top:0;z-index:5;width:100%;min-height:46px;margin:0;padding:10px 16px;background:#fff;border:0;border-bottom:1px solid #dce4de;border-radius:0;text-align:left;font-size:14px;font-weight:650;color:#175649}
+html[data-layout] #appShell .source-row{padding:14px 16px;gap:10px;min-height:80px}
+html[data-layout] #appShell .source-row .row-photo{flex-shrink:0}
+html[data-layout] #appShell .source-row b{font-size:15px;line-height:1.4}
+html[data-layout] #appShell .source-row small{font-size:12px;line-height:1.5}
+html[data-layout] #listToggle{display:block;position:absolute;top:12px;left:12px;z-index:30;min-height:44px;max-width:calc(100% - 140px);padding:9px 14px;background:#fff;color:#164d41;border:1px solid #a2bbb0;border-radius:24px;box-shadow:0 3px 12px #183c3020;font-size:14px;font-weight:650;line-height:1.4;white-space:normal}
+html[data-layout] #listToggle[hidden]{display:none}
+html[data-layout] #appShell #locate{top:auto;right:14px;bottom:48px;min-height:44px;width:auto;height:44px;padding:0 14px;border-radius:24px;font-size:14px;z-index:25}
+html[data-layout] #appShell #courseFit{top:auto;right:14px;bottom:100px;min-height:44px;z-index:25}
+html[data-layout] #appShell .legend{left:12px;right:auto;bottom:8px;max-width:calc(100% - 24px);white-space:normal;font-size:11px;line-height:1.4;pointer-events:none}
+html[data-layout] body.reading .global-search{pointer-events:auto}
+
+/* One reading panel; remaining width always belongs to the map. */
+html[data-layout] #detail[open],html[data-layout] #detail.expanded,html[data-layout] #courseDrawer{
+ position:fixed;inset:auto;left:calc(var(--visible-left,0px) + var(--visible-width,100vw) - var(--panel-width) - 12px);top:calc(var(--visible-top,0px) + var(--top-height,160px) + 10px);right:auto;bottom:auto;
+ margin:0;width:var(--panel-width);min-width:0;max-width:calc(var(--visible-width,100vw) - 24px);height:calc(var(--visible-height,100dvh) - var(--top-height,160px) - 20px);min-height:0;max-height:calc(var(--visible-height,100dvh) - var(--top-height,160px) - 20px);
+ display:flex;flex-direction:column;overflow:hidden;border:1px solid #cbd9d1;border-radius:15px;background:#fff;box-shadow:0 8px 32px #16382d30;z-index:60;
+}
+html[data-layout] #courseDrawer[hidden]{display:none}
+html[data-layout] #detailBody,html[data-layout] #courseDrawer .course-drawer-content{min-height:0;min-width:0;max-width:100%;width:100%;overflow:auto;overscroll-behavior:contain;flex:1;margin:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+html[data-layout] .reader-toolbar,html[data-layout] .course-drawer-bar{min-height:60px;flex:none;padding:8px 10px;gap:6px;display:flex;align-items:center;background:#fff}
+html[data-layout] .course-drawer-bar>b{flex:1}
+html[data-layout] .reader-toolbar button,html[data-layout] .course-drawer-bar button{min-width:44px;min-height:44px;flex-shrink:0}
+html[data-layout] #readerExpand,html[data-layout] #courseExpand{width:auto;height:44px;min-height:44px;padding:8px 10px;border:1px solid #b6cbc1;border-radius:10px;background:#fff;color:#175649;font-size:13px;font-weight:650;line-height:1.3}
+html[data-layout] #readerExpand[hidden],html[data-layout] #courseExpand[hidden]{display:none}
+html[data-layout] #readerLabel{min-width:0}
+html[data-layout] body:is(.reading,.course-open) #appShell #locate,
+html[data-layout] body:is(.reading,.course-open) #appShell #courseFit{right:calc(var(--panel-width) + 24px)}
+
+/* Secondary actions remain quiet; only the next action carries the main colour. */
+html[data-layout] #courseDrawer #courseSummary .course-outline button{display:flex;width:100%;background:#fff;color:#214d3c;border:0;border-bottom:1px solid #e4ebe6;border-radius:0;margin:0;padding:12px 0;min-height:48px;white-space:normal;text-align:left}
+html[data-layout] #courseDrawer #courseSummary .course-photo-strip button{flex:0 0 130px;width:130px;padding:0;margin:0;background:#fff;color:#214d3c;border:0;border-radius:0;white-space:normal;text-align:left}
+html[data-layout] #courseDrawer #courseSummary .course-outline button:hover,
+html[data-layout] #courseDrawer #courseSummary .course-photo-strip button:hover{background:#f1f6f2}
+html[data-layout] #courseDrawer #courseSummary .journey-secondary button,
+html[data-layout] #courseDrawer #courseSummary .trail-downloads button{background:#fff;color:#214d3c;border:1px solid #adc4b9}
+html[data-layout] #courseDrawer #courseSummary .journey-secondary button[aria-pressed=true]{background:#e5f3ec;color:#155b4d}
+html[data-layout] #courseDrawer .course-section>summary{min-height:48px}
+html[data-layout] #courseDrawer .course-drawer-content h3{font-size:22px}
+
+/* Tablet: the list is optional; it never shares the screen with the detail panel. */
+html[data-layout=tablet] #appShell aside{position:absolute;left:0;right:auto;top:var(--top-height,160px);bottom:0;width:var(--list-width);height:auto;max-height:calc(100% - var(--top-height,160px));box-shadow:6px 0 24px #183c301c}
+html[data-layout=tablet] body:is(.reading,.course-open) #appShell aside{display:none}
+html[data-layout=tablet] #appShell header{height:auto;min-height:0;padding:8px 14px;gap:6px 10px}
+html[data-layout=tablet] #appShell .global-search{gap:6px;flex-wrap:nowrap}
+html[data-layout=tablet] #appShell .global-search input{min-width:80px;min-height:44px;padding:10px 12px}
+html[data-layout=tablet] #appShell .personal-tools{width:auto;flex-wrap:nowrap}
+html[data-layout=tablet] #appShell nav{display:flex;min-height:54px;height:auto;padding:5px 14px;gap:7px}
+html[data-layout=tablet] #appShell nav .chip{width:auto;min-height:44px;padding:9px 14px;font-size:14px}
+html[data-layout=tablet] #appShell #courseSelect{max-width:280px;width:auto;flex:0 1 auto}
+html[data-layout=tablet] #appShell #categoryPicker{width:auto;flex:0 1 auto}
+
+/* Phone, or a magnified tablet: map first, content in a resizable bottom panel. */
+html[data-layout=phone]{--list-width:100%;--panel-width:var(--visible-width,100vw)}
+html[data-layout=phone] #appShell header{display:flex;align-items:center;flex-wrap:wrap;height:auto;min-height:0;padding:6px 10px;gap:5px 8px}
+html[data-layout=phone] #appShell .brand{min-width:0;flex:1}
+html[data-layout=phone] #appShell .brand-title{display:block;min-width:0}
+html[data-layout=phone] #appShell .brand-title strong{font-size:18px;line-height:1.25;white-space:normal}
+html[data-layout=phone] #appShell .brand-title small{display:block;max-width:none;margin:3px 0 0;font-size:10px;line-height:1.4}
+html[data-layout=phone] #appShell header #about{min-height:44px;max-width:76px;padding:8px;font-size:12px;flex-shrink:0}
+html[data-layout=phone] #appShell .global-search{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;width:100%;min-width:0}
+html[data-layout=phone] #appShell .global-search input{flex:1 1 100px;width:100px;min-width:50px;min-height:44px;padding:9px 8px;font-size:16px}
+html[data-layout=phone] #appShell .global-search>button{min-height:44px;padding:6px;font-size:11px;max-width:42px}
+html[data-layout=phone] #appShell .personal-tools{display:flex;flex:none;flex-wrap:nowrap;width:auto;gap:4px}
+html[data-layout=phone] #appShell .personal-tools button{min-height:44px;max-width:68px;margin:0;padding:6px;font-size:11px;line-height:1.25;white-space:normal}
+html[data-layout=phone] #appShell .personal-tools #clearConditions{max-width:45px;margin:0}
+html[data-layout=phone] #appShell nav{display:grid;grid-template-columns:.7fr 1.5fr .9fr 1.2fr;min-height:52px;height:auto;padding:4px 10px;gap:5px;white-space:normal}
+html[data-layout=phone] #appShell nav #original{grid-column:1;grid-row:1}
+html[data-layout=phone] #appShell nav #courseSelect{grid-column:2;grid-row:1;width:100%;max-width:none;min-width:0}
+html[data-layout=phone] #appShell nav #videos{grid-column:3;grid-row:1}
+html[data-layout=phone] #appShell nav #categoryPicker{grid-column:4;grid-row:1;width:100%;min-width:0}
+html[data-layout=phone] #appShell nav .chip,html[data-layout=phone] #appShell #categoryPicker summary{width:100%;max-width:100%;min-height:44px;margin:0;padding:8px 5px;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-layout=phone] #appShell .category-options{right:0;left:auto;width:min(310px,calc(var(--visible-width,100vw) - 20px));max-width:calc(var(--visible-width,100vw) - 20px);max-height:calc(var(--visible-height,100dvh) - var(--top-height,160px) - 10px)}
+html[data-layout=phone] #appShell aside{position:absolute;top:var(--top-height,160px);left:0;right:0;bottom:0;width:100%;height:auto;max-height:calc(100% - var(--top-height,160px));border:0;z-index:40;box-shadow:none}
+html[data-layout=phone] body:is(.reading,.course-open) #appShell aside{display:none}
+html[data-layout=phone] #detail[open],html[data-layout=phone] #detail.expanded,html[data-layout=phone] #courseDrawer{left:var(--visible-left,0px);top:calc(var(--visible-top,0px) + var(--visible-height,100dvh) - var(--sheet-height));right:auto;bottom:auto;width:var(--visible-width,100vw);max-width:var(--visible-width,100vw);height:var(--sheet-height);max-height:var(--sheet-height);min-height:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #16382d30;border-bottom:0}
+html[data-layout=phone] .reader-toolbar,html[data-layout=phone] .course-drawer-bar{min-height:56px;padding:6px 8px;gap:4px}
+html[data-layout=phone] #readerBack{max-width:92px;padding:6px 8px;font-size:14px}
+html[data-layout=phone] #readerLabel{font-size:12px}
+html[data-layout=phone] #readerExpand,html[data-layout=phone] #courseExpand{font-size:12px;padding:7px}
+html[data-layout=phone] #detailBody .detail-heading{padding:14px 16px 10px}
+html[data-layout=phone] #detailBody .detail-heading h2{font-size:18px}
+html[data-layout=phone] #detailBody .reader-jumps{padding:0 16px 12px;gap:5px}
+html[data-layout=phone] #detailBody .reader-jumps button{font-size:13px;padding:8px 10px}
+html[data-layout=phone] #courseDrawer .course-drawer-content h3{font-size:21px;margin-top:12px;margin-bottom:8px}
+html[data-layout=phone] #courseDrawer .trail-theme{margin-top:8px;margin-bottom:8px}
+html[data-layout=phone] #courseDrawer .trail-metrics>div{padding:7px}
+html[data-layout=phone] #courseDrawer .trail-metrics b{font-size:18px}
+html[data-layout=phone] #courseDrawer .journey-main{margin-top:10px;gap:6px}
+html[data-layout=phone] #courseDrawer .journey-main a,html[data-layout=phone] #courseDrawer .journey-main button{padding:10px;min-height:44px}
+html[data-layout=phone] #appShell #locate{top:12px;right:12px;bottom:auto;font-size:13px}
+html[data-layout=phone] #appShell #courseFit{top:64px;right:12px;bottom:auto;font-size:13px;padding:9px 13px}
+html[data-layout=phone] body:is(.reading,.course-open) #appShell .legend{display:none}
+html[data-layout=phone] #appShell .legend{font-size:10px}
+html[data-layout=phone] #listToggle{font-size:13px;padding:9px 12px;max-width:calc(100% - 132px)}
+
+/* Explicit expansion is the only mode that covers the whole map. */
+html[data-layout] body.reader-expanded #detail[open],
+html[data-layout] body.course-expanded #courseDrawer{left:var(--visible-left,0px);top:var(--visible-top,0px);right:auto;bottom:auto;margin:0;width:var(--visible-width,100vw);max-width:var(--visible-width,100vw);height:var(--visible-height,100dvh);max-height:var(--visible-height,100dvh);min-height:0;border:0;border-radius:0;z-index:1500}
+html[data-layout] body.reader-expanded #detailBody{max-width:760px;align-self:center}
+html[data-layout] body.course-expanded #courseDrawer .course-drawer-content{max-width:680px;align-self:center}
+html[data-layout] body:is(.reader-expanded,.course-expanded) #appShell #listToggle{visibility:hidden}
+
+/* Container queries use the same effective width as the viewport-driven layout. */
+@container(max-width:400px){
+ html[data-layout=phone] #appShell nav{grid-template-columns:1fr 1fr;min-height:98px}
+ html[data-layout=phone] #appShell nav #original{grid-column:1;grid-row:1}
+ html[data-layout=phone] #appShell nav #videos{grid-column:2;grid-row:1}
+ html[data-layout=phone] #appShell nav #courseSelect{grid-column:1;grid-row:2}
+ html[data-layout=phone] #appShell nav #categoryPicker{grid-column:2;grid-row:2}
+ html[data-layout=phone] #appShell .brand-title strong{font-size:17px}
+ html[data-layout=phone] #appShell .brand-title small{font-size:9px}
+}
+@container(max-width:300px){
+ html[data-layout=phone] #appShell .global-search{flex-wrap:wrap}
+ html[data-layout=phone] #appShell .global-search input{flex:1 1 140px;min-width:50px}
+ html[data-layout=phone] #appShell .personal-tools{width:100%;flex-wrap:wrap}
+ html[data-layout=phone] #appShell .personal-tools button{flex:1;max-width:none}
+ html[data-layout=phone] #appShell .personal-tools #clearConditions{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html[data-layout] #detailBody{scroll-behavior:auto}}

@@ -1,0 +1,18 @@
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:100%;flex-wrap:wrap}
+a.newsletter-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 14px;border:1px solid #1BA896;border-radius:12px;background:#1BA896;color:#191F28;font-size:17px;font-weight:700;line-height:1.45;text-decoration:none;text-align:center;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+a.newsletter-button:focus-visible{outline:3px solid #191F28;outline-offset:3px}
+.newsletter-card{margin:20px;padding:20px;min-width:0;max-width:100%;border:1px solid #b8ded6;border-radius:16px;background:#f1faf7;color:#191F28;overflow-wrap:anywhere;box-sizing:border-box}
+.newsletter-card h3{font-size:21px;line-height:1.45;margin:0 0 12px}.newsletter-card p{font-size:18px;line-height:1.7;margin:0 0 16px}.detailtext>.newsletter-card{margin:24px 0 0}
+@media(max-width:700px){html[data-layout] #appShell header .brand{flex:1 1 100%;width:100%;max-width:100%}header .header-actions{width:100%;justify-content:flex-end;flex-wrap:nowrap}.header-actions #about{flex-shrink:0}.header-actions .newsletter-button{min-width:0;flex:0 1 auto}.newsletter-card{margin:16px;padding:16px}.newsletter-card p{font-size:17px}.newsletter-card h3{font-size:20px}.newsletter-card .newsletter-button{width:100%}}
+
+#detailBody .newsletter-card h3,#detailBody .newsletter-card p,#detailBody .newsletter-card a,a.newsletter-button{word-break:keep-all;overflow-wrap:normal}
+
+#courseSummary .course-offer,#courseSummary .course-email{margin:24px 0 0;padding:18px;border:1px solid #b8ded6;border-radius:16px;background:#f1faf7;min-width:0;box-sizing:border-box}#courseSummary .course-offer h3{font-size:21px;line-height:1.7;margin:0 0 10px}#courseSummary .course-offer p,#courseSummary .course-email p{font-size:18px;line-height:1.75;margin:0 0 12px}#courseSummary .course-offer h3,#courseSummary .course-offer p,#courseSummary .course-offer a,#courseSummary .course-email p,#courseSummary .course-email a{word-break:keep-all;overflow-wrap:normal}#courseSummary .course-offer .offer-note{font-size:17px;margin:12px 0 0}#courseSummary .course-email a{background:transparent} @media(max-width:700px){#courseSummary .course-offer p,#courseSummary .course-email p{font-size:17px}}
+
+/* 이메일 소식 카드: 신청 성격과 읽기 호흡을 명확히 표시. */
+.newsletter-card{background:#f1faf7;text-align:left;word-break:keep-all;overflow-wrap:normal}
+.newsletter-card h3{color:#191F28;line-height:1.7;word-break:keep-all;overflow-wrap:normal}
+.newsletter-card p{line-height:1.8;word-break:keep-all;overflow-wrap:normal}
+.newsletter-card a.newsletter-button{min-height:48px;background:#1BA896;color:#191F28}
+.newsletter-card p.newsletter-signup-note{margin:8px 0 0;font-size:17px;line-height:1.7;color:#475467;text-align:center}
+@media(min-width:701px){.newsletter-card p.newsletter-signup-note{text-align:left}}

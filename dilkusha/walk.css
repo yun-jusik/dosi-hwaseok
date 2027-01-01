@@ -1,0 +1,24 @@
+/* 딜쿠샤 산책: 구글 지도 위에 얹는 층. 모든 이름은 dk- 로 시작해 기존 화면과 겹치지 않습니다. */
+.dk-on .course-map-layer,.dk-on .legend,.dk-on .maphint,.dk-on #listToggle,.dk-on #mobileList,.dk-on #courseFit{display:none!important}
+#dkOpen{position:absolute;left:12px;top:12px;z-index:6;min-height:48px;padding:6px 16px 6px 8px;border:0;border-radius:14px;background:#1c2f5c;color:#fff;font:700 16px/1.2 inherit;font-family:inherit;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px #1c2f5c55;cursor:pointer}
+#dkOpen img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px}
+.dk-on #dkOpen,#dkCard[hidden]{display:none}
+.dk-pin{position:absolute;border:0;background:none;padding:0;cursor:pointer;transform:translate(-50%,-100%);display:flex;flex-direction:column-reverse;align-items:center;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.dk-pin img{display:block;width:var(--w);height:auto;filter:drop-shadow(0 2px 2px #0004)}
+.dk-pin span{display:flex;align-items:center;gap:6px;background:#fff;color:#1c2f5c;border-radius:9px;padding:4px 9px 4px 4px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px #0004;margin-bottom:-4px;position:relative}
+.dk-pin b,#dkCard .dk-t b{background:#dc4a24;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:14px;flex:none}
+.dk-small .dk-pin:not([aria-current=true]) span{padding:2px}.dk-small .dk-pin:not([aria-current=true]) i{display:none}
+.dk-pin i{font-style:normal}.dk-pin[aria-current=true]{z-index:5}.dk-pin[aria-current=true] span{background:#1c2f5c;color:#fff}
+.dk-pin:focus-visible,#dkCard button:focus-visible,#dkCard a:focus-visible,#dkOpen:focus-visible{outline:3px solid #dc4a24;outline-offset:2px}
+.dk-st{position:absolute;transform:translate(-50%,-50%);background:#1c2f5c;color:#fff;border-radius:7px;padding:4px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+#dkCard{position:absolute;z-index:7;left:10px;right:10px;bottom:30px;max-width:460px;max-height:58%;overflow:auto;background:#fff;color:#1c2f5c;border-radius:16px;padding:14px;box-shadow:0 4px 18px #0004;box-sizing:border-box}
+#dkCard .dk-t{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin:0 44px 8px 0}
+#dkCard p{margin:0 0 8px;font-size:16px;line-height:1.55}#dkCard small{display:block;font-size:14px;margin:0 0 8px;color:#46557a}
+#dkCard .dk-b{display:flex;gap:12px}#dkCard .dk-b img{width:112px;height:112px;object-fit:cover;border-radius:10px;flex:none}
+#dkCard .dk-f{background:#fff0dc;border-radius:10px;padding:9px 11px}
+#dkCard .dk-r{display:flex;gap:8px;flex-wrap:wrap}#dkCard .dk-r>*{flex:1;min-height:46px;border:0;border-radius:11px;background:#e8f0fa;color:#1c2f5c;font:700 15px/1.2 inherit;font-family:inherit;display:grid;place-items:center;text-decoration:none;padding:0 8px;white-space:nowrap;cursor:pointer}
+#dkCard .dk-r .dk-go{background:#c9401c;color:#fff}#dkCard .dk-r>:disabled{opacity:.45;cursor:default}
+#dkX{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:11px;background:#e8f0fa;color:#1c2f5c;font-size:22px;cursor:pointer}
+html[data-layout] body.dk-on #appShell #locate{top:12px!important;bottom:auto!important;right:12px!important}
+.dk-st:last-of-type{transform:translate(-28%,-50%)}
+.dk-bad #dkOpen{top:170px;z-index:502}

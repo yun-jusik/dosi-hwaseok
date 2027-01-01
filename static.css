@@ -1,0 +1,2 @@
+/* 서버가 있어야 되는 단추(후기·좋아요·의견·통계·로그인)를 숨깁니다 */
+[data-nav=community],[data-t-reviews],[data-t-review-form],[data-t-own-reviews],[data-t-like],[data-t-stats],.discovery-next,[data-usage-settings],#usageNotice,.data-settings,.experience-options,[hidden]#adminLink{display:none!important}

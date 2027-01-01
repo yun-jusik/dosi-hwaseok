@@ -1,0 +1,139 @@
+/* Shared visual language; existing layout, data and interaction remain authoritative. */
+:root{--ui-brand:#1BA896;--ui-ink:#191F28;--ui-muted:#52606d;--ui-line:#d5dfe3;--ui-soft:#f4f7f8;--ui-radius:12px}
+body{color:var(--ui-ink);font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+#appShell header{background:#fff;border-bottom:1px solid #e8edef}
+#appShell header .brand-title small{color:var(--ui-muted)}
+#appShell .global-search input{background:var(--ui-soft);border-color:var(--ui-line);border-radius:var(--ui-radius);color:var(--ui-ink);font-size:16px;min-height:46px;box-shadow:none}
+#appShell .global-search input::placeholder{color:#667482;opacity:1}
+#appShell .global-search input:focus{background:white;border-color:#138776}
+/* Secondary actions share shape, type and touch size; markers are intentionally excluded. */
+#about,.global-search>button,.reader-toolbar button,.reader-jumps button,.photo-zoom-controls button,.photo-pagination button,.place-actions button,.place-actions a,.course-next button,.journey-secondary button,.journey-editor button,.course-utilities button,.walk-more button,.walk-more .place-actions a,#courseBrowse,#courseDrawer .course-section>button{
+ min-height:44px;border:1px solid var(--ui-line);border-radius:var(--ui-radius);padding:10px 12px;background:#fff;color:var(--ui-ink);font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;text-decoration:none;word-break:keep-all;overflow-wrap:normal;box-sizing:border-box
+}
+html[data-layout] #appShell nav.toolbar-direct>button,html[data-layout] #appShell nav.toolbar-direct>select,html[data-layout] #appShell nav.toolbar-direct #categoryPicker>summary{border-color:var(--ui-line);border-radius:var(--ui-radius);font-family:inherit;color:var(--ui-ink)}
+html[data-layout] #appShell nav.toolbar-direct button[aria-pressed=true],html[data-layout] #appShell nav.toolbar-direct button.selected,html[data-layout] #appShell nav.toolbar-direct #categoryPicker[open]>summary{background:#e3f5f1;border-color:#138776;color:#075e52}
+html[data-layout] #appShell nav.toolbar-direct #videos{color:#943c12}
+html[data-layout] #appShell nav.toolbar-direct #videos[aria-pressed=true]{background:#fff0e5;border-color:#ad4b19;color:#8b330b}
+.category-options label{padding:8px;border-radius:8px;color:var(--ui-ink);line-height:1.5;gap:10px}
+.category-options label:has(input:checked){background:#e3f5f1;color:#075e52}
+.category-options input{accent-color:#138776}
+/* Content has a clear title / body / supporting information hierarchy. */
+#detailBody p,#courseDrawer .start-ready p{color:#344054;font-size:18px;line-height:1.8;word-break:keep-all;overflow-wrap:normal}
+#detailBody h2{color:var(--ui-ink);line-height:1.5;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:normal}
+#detailBody h3{color:var(--ui-ink);line-height:1.6;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:normal}
+#detailBody .detail-heading{padding-bottom:18px}
+#detailBody .place-address,#detailBody .content-note,#detailBody .personal-note{color:var(--ui-muted);font-size:15px;line-height:1.75}
+#detailBody .links a{padding:12px 14px;border:1px solid var(--ui-line);border-radius:var(--ui-radius);background:var(--ui-soft);color:#075e52;line-height:1.75;overflow-wrap:anywhere}
+#detailBody .reader-jumps{gap:8px}
+.reader-toolbar{background:#fff;border-bottom:1px solid #e5eaed}
+.reader-toolbar #readerLabel{color:var(--ui-muted);font-weight:600}
+#detailBody .walk-more,#detailBody .walk-full,#detailBody .original-record{background:#f8fafb;border-color:var(--ui-line);border-radius:var(--ui-radius)}
+#detailBody summary{color:var(--ui-ink);line-height:1.6;word-break:keep-all;overflow-wrap:normal}
+#detailBody .compare-course{border:1px solid var(--ui-line);border-radius:16px;padding:18px;margin:14px 0;background:#fff}
+#detailBody .compare-course h3{margin:0 0 10px;font-size:20px}
+#detailBody .compare-course button,.journey-main>button,#courseSummary .journey-main>button,#detailBody .primary{background:var(--ui-brand);color:var(--ui-ink);border:1px solid var(--ui-brand);border-radius:var(--ui-radius);min-height:48px;padding:12px 16px;font-size:16px;font-weight:700;white-space:normal;line-height:1.6}
+#courseSummary .journey-secondary button[aria-pressed=true]{background:#e3f5f1;color:#075e52;border-color:#138776}
+#detailBody .place-actions,#detailBody .course-next>div{gap:8px}
+#detailBody .place-actions>*{min-width:0;flex:1 1 130px;text-align:center}
+#detailBody .course-next>div{flex-wrap:wrap}
+#detailBody .course-next button{white-space:normal;flex:1 1 160px}
+#detailBody .walk-next button{border-radius:var(--ui-radius);line-height:1.6}
+#sourceList .source-row{padding:14px 16px;border-bottom:1px solid #e8edef;gap:12px;background:#fff}
+#sourceList .source-row b{font-size:16px;line-height:1.6;color:var(--ui-ink);word-break:keep-all;overflow-wrap:normal}
+#sourceList .source-row small{font-size:13px;line-height:1.65;color:var(--ui-muted)}
+#sourceList .source-row.is-active{background:#edf5ff;border-left-color:#174ea6}
+#sourceList .row-photo{border-radius:10px}
+#courseDrawer .course-outline b{font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:normal}
+#courseDrawer .course-outline button{padding:12px 4px}
+#mobileList,#locate{border:1px solid var(--ui-line);border-radius:var(--ui-radius);background:#fff;color:var(--ui-ink);min-height:44px;box-shadow:0 3px 12px #191f281c}
+#appShell :is(button,a,input,select,summary):focus-visible,#detail :is(button,a,input,select,summary):focus-visible{outline:3px solid #174ea6;outline-offset:3px}
+#appShell button:disabled,#detail button:disabled{opacity:.5;cursor:not-allowed}
+@media(hover:hover){#about:hover,.reader-toolbar button:hover,.reader-jumps button:hover,.journey-secondary button:hover,.photo-zoom-controls button:hover{background:#edf3f5;border-color:#96aaa5}#sourceList .source-row:hover{background:#f2f8f6}.newsletter-button:hover{filter:brightness(.96)}}
+@media(max-width:700px){#detailBody p,#courseDrawer .start-ready p{font-size:17px}#detailBody .place-address,#detailBody .content-note,#detailBody .personal-note{font-size:15px}#detailBody .compare-course{padding:16px}#detailBody .compare-course h3{font-size:19px}.place-actions a,.place-actions button{font-size:15px}}
+
+/* 코스 선택·비교를 하나의 진입점으로 통합. 원래 select는 상태 연결용으로 보존. */
+html[data-layout] #appShell nav.toolbar-direct.toolbar-course-picker #courseSelect{display:none!important}
+html[data-layout] #appShell nav.toolbar-direct.toolbar-course-picker #compareCourses{grid-area:1/2/2/4!important;text-align:left;padding-left:14px!important}
+#detailBody .course-selected-note{color:#075e52;font-size:15px;font-weight:700;margin:0 0 8px}
+@media(max-width:999px){html[data-layout] #appShell nav.toolbar-direct.toolbar-course-picker #compareCourses{grid-area:1/2/2/5!important}}
+
+/* Compact search and course picker; all source content stays in course details. */
+html[data-layout] #appShell header{padding-top:4px;padding-bottom:4px;row-gap:4px;min-height:0}
+html[data-layout] #appShell .global-search{width:auto;max-width:100%;gap:6px;flex:0 1 auto}
+html[data-layout] #appShell .global-search input{flex:0 1 320px;width:320px;max-width:360px;min-width:280px;height:44px;min-height:44px;padding:8px 10px}
+html[data-layout=desktop] #appShell header{flex-wrap:wrap;column-gap:12px}
+html[data-layout=phone] #appShell .global-search{width:100%;flex:1 1 100%;flex-wrap:nowrap;gap:4px}
+html[data-layout=phone] #appShell .global-search input{flex:1 1 0;width:0;min-width:0;max-width:none;height:44px;padding:8px}
+#detailBody .course-compact{padding:10px 12px}
+#detailBody .course-compact h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+#detailBody .course-choice-list{width:100%;min-width:0}
+#detailBody .course-choice-row{display:grid;grid-template-columns:16px minmax(0,1fr) max-content max-content;align-items:center;column-gap:5px;row-gap:3px;width:100%;height:60px;min-height:60px;max-height:60px;margin:0;padding:8px 4px;border:0;border-bottom:1px solid #e3e9e7;border-radius:0;background:#fff;color:#191f28;font-family:inherit;text-align:left;box-shadow:none;cursor:pointer;line-height:1.3}
+#detailBody .course-choice-name{font-size:15px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#detailBody .course-choice-distance,#detailBody .course-choice-time{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#detailBody .course-choice-mark{font-size:16px;font-weight:700;color:#117b6d}
+#detailBody .course-choice-row[aria-pressed=true]{background:#edf9f6;box-shadow:inset 3px 0 #1BA896}
+#detailBody .course-choice-row:hover{background:#f0f8f6}
+#detailBody .course-choice-row:focus-visible{outline:2px solid #1BA896;outline-offset:-2px}
+
+#detailBody .course-choice-summary{grid-column:2 / -1;font-size:13px;font-weight:400;line-height:18px;color:#52615d;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-layout=phone] #detail:has(.course-compact){--sheet-height:min(472px,calc(var(--visible-height,100dvh) - var(--top-height,160px) - 10px))}
+
+/* Header actions only: equal measured targets, with the email distinction retained. */
+html[data-layout] #appShell header .header-actions{display:grid;grid-template-columns:repeat(3,136px);gap:8px;flex:none;width:auto;max-width:100%;align-items:stretch}
+html[data-layout] #appShell header .header-actions #about,
+html[data-layout] #appShell header .header-actions>a{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:136px;min-width:0;max-width:none;height:44px;min-height:44px;max-height:44px;margin:0;padding:3px 4px;border:1px solid #cbd5d1;border-radius:10px;font-family:inherit;font-size:14px;font-weight:650;line-height:18px;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;text-decoration:none;color:#191F28;background:#fff;cursor:pointer}
+html[data-layout] #appShell header .header-actions>a.newsletter-button{background:#1BA896;border-color:#1BA896}
+html[data-layout] #appShell header .header-actions>a.header-walk-button{border-color:#1BA896;background:#f1faf7}
+html[data-layout] #appShell header .header-actions small{display:block;font-size:11px;font-weight:400;line-height:14px}
+html[data-layout] #appShell header .header-actions>a:focus-visible{outline:2px solid #1BA896;outline-offset:2px}
+html[data-layout=phone] #appShell header .header-actions{grid-template-columns:repeat(3,calc((100% - 12px)/3));width:100%;flex:1 1 100%;gap:6px}
+html[data-layout=phone] #appShell header .header-actions #about,
+html[data-layout=phone] #appShell header .header-actions>a{width:100%;font-size:13px}
+
+/* Voluntary email is secondary to choosing a route. */
+html[data-layout] #appShell header .header-actions>a.newsletter-button{background:#f1faf7;border-color:#96bfb5}
+html[data-layout] #appShell header .header-actions small{font-size:10px;line-height:13px}
+#appShell #compareCourses{border-color:#1BA896}
+#courseSummary .course-email .newsletter-card{margin:0;padding:0;border:0;background:transparent}
+#detailBody .observation-first p,#detailBody .related-record p,.free-guide-info p{font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#detailBody .observation-first h3{font-size:18px;margin:14px 0 6px}
+.related-record summary{min-height:44px;cursor:pointer;font-weight:650}
+
+#detailBody .city-guide h2,#detailBody .city-guide .city-guide-intro h2{font-size:20px;line-height:1.4;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+#detailBody .city-guide h3,#detailBody .city-guide .city-guide-intro h3{font-size:18px;line-height:1.5;margin:18px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+#detailBody .city-guide p,#detailBody .city-guide .city-guide-intro p{font-size:17px;line-height:1.7;margin:0 0 11px;word-break:keep-all;overflow-wrap:anywhere}
+#detailBody .city-guide .city-guide-intro section+section{margin-top:18px}
+#detailBody .city-guide .newsletter-card{padding:12px;margin:18px 0;background:#f7faf9}
+#detailBody .city-guide-more{margin-top:18px}
+#detailBody .city-guide-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:17px;line-height:1.7;font-weight:650}
+
+#detailBody .city-guide .guide-why p{white-space:pre-line}
+#courseSummary .course-stop-count{font-size:17px;line-height:1.7;word-break:keep-all}
+#courseSummary .course-original-name{font-size:17px;line-height:1.7;overflow-wrap:anywhere}
+
+/* v65: place reader roles only; guide/course content and expanded layout stay intact. */
+#detailBody:has(.detail-heading) .detail-heading h2{font-size:18px;line-height:1.4;margin:0 0 10px}
+#detailBody:has(.detail-heading) :is(.detailtext,.newsletter-card) h3{font-size:16px;line-height:1.65;margin:16px 0 10px}
+#detailBody:has(.detail-heading) p,#detailBody:has(.detail-heading) :is(.detailtext,.newsletter-card,.observation-first,.related-record) p{font-size:16px;line-height:1.7;margin:0 0 11px;word-break:keep-all;overflow-wrap:anywhere}
+#detailBody:has(.detail-heading) .story-block{padding-top:0;padding-bottom:14px}
+#detailBody:has(.detail-heading) .newsletter-card{margin-top:16px;margin-bottom:16px;padding:14px}
+html[data-layout] #detailBody .reader-jumps{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px}
+html[data-layout] #detailBody .reader-jumps button{font-size:14px;line-height:1.5;min-height:44px;padding:8px 10px;flex:0 1 auto}
+#detailBody .listen-panel{margin-top:0;margin-bottom:14px;padding:12px}
+#detailBody .listen-panel :is(.listen-note,[data-listen-state],[data-listen-storage]),#detailBody .listen-unavailable{font-size:14px;line-height:1.55;margin:0 0 10px}
+#detailBody .listen-panel button,#detailBody .listen-panel summary{font-size:14px;line-height:1.5;min-height:44px}
+#detailBody .listen-panel [data-listen-text]{font-size:16px;line-height:1.7;margin:0 0 11px}
+
+/* v67: compact place reader; source records and global tools remain intact. */
+#detailBody:has(.detail-heading) :is(.reader-jumps,.newsletter-card,.discovery-next,.record-provenance,.course-next,.walk-next,.next-directions,[data-t-record],#sharePlace,#savePlace){display:none}
+#detailBody:has(.detail-heading) .place-actions a:not([href*="google.com/maps/dir"]){display:none}
+#detailBody:has(.detail-heading) h3{font-size:16px;line-height:1.65;margin:16px 0 10px}
+html[data-layout] #detailBody:has(.detail-heading) :is(button,.place-actions a){font-size:14px;min-height:44px;line-height:1.65}
+#detailBody:has(.detail-heading) .content-note{font-size:14px;line-height:1.65}
+#detailBody:has(.detail-heading) .story-photo{margin:12px 0}
+.reader-route-nav{display:flex;gap:10px;margin:16px 0}.reader-route-nav button{flex:1;min-height:44px}
+.course-reading-links a{display:block;overflow-wrap:anywhere;padding:10px 0;min-height:44px}
+/* 검색: 지우기 버튼은 하나만. 브라우저 기본 ×는 숨김 */
+#sourceSearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+/* 사진 대기: 점 대신 은은한 빈 칸 */
+.row-photo:not(.no-photo) .photo-fallback:empty{display:none}
