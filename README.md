@@ -10,3 +10,10 @@
 바로 열기: `?walk=dilkusha`를 주소 뒤에 붙이면 딜쿠샤 산책이 열립니다.
 
 길 자료: © OpenStreetMap contributors, Overture Maps
+
+## 그림 산책 화면 (`cute/`)
+
+- `cute.js`, `cute.css`: 코스 지점을 그림 표시와 넘기는 카드로 보여 줍니다.
+- `번호.webp`: 지점마다 그린 그림입니다. `cute.js`의 `ICON`에 장소 이름·좌표와 그림 이름이 짝지어 있습니다.
+- 새 장소는 짝이 없으면 분류 그림(`k-*.webp`)이 자동으로 나옵니다.
+- 되돌리려면 `index.html`에서 `cute/cute.css`와 `cute/cute.js` 줄을 지우면 됩니다.
